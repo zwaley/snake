@@ -22,6 +22,18 @@ class SnakeGame {
         this.highScore = localStorage.getItem('snakeHighScore') || 0;
         this.gameRunning = false;
         this.gamePaused = false;
+        this.difficulty = 'medium';
+        this.gameSpeed = 200;
+        
+        // 难度设置
+        this.difficultySettings = {
+            easy: { speed: 300, speedIncrease: 5 },
+            medium: { speed: 200, speedIncrease: 10 },
+            hard: { speed: 150, speedIncrease: 15 },
+            expert: { speed: 100, speedIncrease: 20 }
+        };
+        
+        this.difficultySelector = document.getElementById('difficulty');
         
         this.init();
     }
@@ -36,8 +48,6 @@ class SnakeGame {
     setupEventListeners() {
         // 键盘控制
         document.addEventListener('keydown', (e) => {
-            if (!this.gameRunning && e.code !== 'Space') return;
-            
             switch(e.code) {
                 case 'ArrowUp':
                 case 'KeyW':
@@ -46,6 +56,7 @@ class SnakeGame {
                         this.dy = -1;
                         if (!this.gameRunning) this.startGame();
                     }
+                    e.preventDefault();
                     break;
                 case 'ArrowDown':
                 case 'KeyS':
@@ -54,6 +65,7 @@ class SnakeGame {
                         this.dy = 1;
                         if (!this.gameRunning) this.startGame();
                     }
+                    e.preventDefault();
                     break;
                 case 'ArrowLeft':
                 case 'KeyA':
@@ -62,6 +74,7 @@ class SnakeGame {
                         this.dy = 0;
                         if (!this.gameRunning) this.startGame();
                     }
+                    e.preventDefault();
                     break;
                 case 'ArrowRight':
                 case 'KeyD':
@@ -70,9 +83,11 @@ class SnakeGame {
                         this.dy = 0;
                         if (!this.gameRunning) this.startGame();
                     }
+                    e.preventDefault();
                     break;
                 case 'Space':
                     this.togglePause();
+                    e.preventDefault();
                     break;
             }
             e.preventDefault();
@@ -117,6 +132,16 @@ class SnakeGame {
         
         this.restartBtn.addEventListener('click', () => {
             this.restartGame();
+        });
+        
+        // 难度选择器事件监听
+        this.difficultySelector.addEventListener('change', (e) => {
+            this.difficulty = e.target.value;
+            this.gameSpeed = this.difficultySettings[this.difficulty].speed;
+            if (!this.gameRunning) {
+                // 如果游戏未运行，立即应用新难度
+                this.restartGame();
+            }
         });
         
         // 触摸滑动控制
@@ -171,6 +196,12 @@ class SnakeGame {
         this.gameRunning = true;
         this.gamePaused = false;
         this.pauseBtn.textContent = '暂停';
+        
+        // 确保蛇有移动方向，如果没有设置默认向右移动
+        if (this.dx === 0 && this.dy === 0) {
+            this.dx = 1;
+            this.dy = 0;
+        }
     }
     
     togglePause() {
@@ -325,6 +356,11 @@ class SnakeGame {
         this.gamePaused = false;
         this.pauseBtn.textContent = '暂停';
         this.gameOverElement.style.display = 'none';
+        
+        // 应用当前选择的难度
+        this.difficulty = this.difficultySelector.value;
+        this.gameSpeed = this.difficultySettings[this.difficulty].speed;
+        
         this.generateFood();
     }
     
@@ -332,8 +368,11 @@ class SnakeGame {
         this.update();
         this.draw();
         
-        // 根据分数调整游戏速度
-        const speed = Math.max(100, 200 - Math.floor(this.score / 50) * 10);
+        // 根据难度和分数调整游戏速度
+        const diffSetting = this.difficultySettings[this.difficulty];
+        const speedDecrease = Math.floor(this.score / 50) * diffSetting.speedIncrease;
+        const speed = Math.max(50, diffSetting.speed - speedDecrease);
+        
         setTimeout(() => this.gameLoop(), speed);
     }
 }

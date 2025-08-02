@@ -35,6 +35,36 @@ body {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+.difficulty-selector {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #e9ecef;
+    border-radius: 8px;
+}
+
+.difficulty-selector label {
+    font-weight: bold;
+    color: #495057;
+    margin-right: 10px;
+}
+
+.difficulty-selector select {
+    padding: 8px 12px;
+    border: 2px solid #ced4da;
+    border-radius: 6px;
+    background: white;
+    font-size: 1rem;
+    color: #495057;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.difficulty-selector select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
 .score-board {
     display: flex;
     justify-content: space-around;

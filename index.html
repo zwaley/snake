@@ -10,6 +10,15 @@
     <div class="game-container">
         <div class="header">
             <h1>贪吃蛇游戏</h1>
+            <div class="difficulty-selector">
+                <label for="difficulty">难度选择:</label>
+                <select id="difficulty">
+                    <option value="easy">简单 (慢速)</option>
+                    <option value="medium" selected>中等 (中速)</option>
+                    <option value="hard">困难 (快速)</option>
+                    <option value="expert">专家 (极速)</option>
+                </select>
+            </div>
             <div class="score-board">
                 <span>得分: <span id="score">0</span></span>
                 <span>最高分: <span id="highScore">0</span></span>
